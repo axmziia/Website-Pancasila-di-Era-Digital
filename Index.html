@@ -75,17 +75,7 @@ h1 span:nth-child(2) b{animation-delay:.12s}h1 span:nth-child(3) b{animation-del
 .bi{max-width:1160px;margin:0 auto;padding:6px 24px 36px 134px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 .bi h4{font:800 1.05rem 'Bricolage Grotesque';margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid currentColor}
 .bi p{font-size:.98rem}
-/* slop */
-#slop{background:var(--mist);border-top:3px solid var(--navy)}
-.def{font:800 clamp(1.8rem,3.6vw,2.9rem)/1.12 'Bricolage Grotesque';letter-spacing:-.02em;max-width:52rem;margin-bottom:56px}
-.def mark{background:var(--sun);color:inherit;padding:0 .15em}
-.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-bottom:72px}
-.pr div{border-left:6px solid var(--red);padding-left:20px}
-.pr div:nth-child(2){border-color:var(--sky)}.pr div:nth-child(3){border-color:var(--leaf)}
-.pr small{display:block;font-weight:600;opacity:.7;margin-bottom:6px}
-.pr h3{font-size:1.45rem;margin-bottom:10px}
-.pr p{font-size:.98rem}
-.pr strong{display:block;margin-top:12px}
+#janji{background:var(--mist);border-top:3px solid var(--navy)}
 .pledge{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;background:var(--w);border:3px solid var(--navy);border-radius:24px;padding:40px;box-shadow:8px 8px 0 var(--navy)}
 .pledge h3{font-size:2rem;margin-bottom:10px}
 .bar{height:14px;border:3px solid var(--navy);border-radius:99px;margin-top:18px;overflow:hidden}
@@ -140,7 +130,7 @@ section{padding:68px 0}nav ul{display:none}
 .hero .wrap,.sg,.pledge{grid-template-columns:1fr}
 .bh{grid-template-columns:52px 1fr 48px;gap:12px;padding:18px 20px}.num{font-size:2.6rem}.bh svg{width:48px;height:48px}
 .bi{grid-template-columns:1fr;padding:4px 20px 28px;gap:20px}
-.pr{grid-template-columns:1fr}.pledge{padding:24px}
+.pledge{padding:24px}
 #kamus .row{grid-template-columns:1fr;gap:8px}#kamus dd.s{text-align:left}
 .btn.o{margin:10px 0 0}
 }
@@ -150,14 +140,14 @@ section{padding:68px 0}nav ul{display:none}
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#"><i></i>Pancasila.digital</a>
-<ul><li><a href="#sila">Lima sila</a></li><li><a href="#slop">Lawan AI slop</a></li><li><a href="#sim">Simulasi</a></li><li><a href="#kamus">Kamus</a></li></ul>
+<ul><li><a href="#sila">Lima sila</a></li><li><a href="#janji">Janji netizen</a></li><li><a href="#sim">Simulasi</a></li><li><a href="#kamus">Kamus</a></li></ul>
 </div></nav>
 
 <header class="hero"><div class="wrap">
 <div>
 <h1><span><b>Tahan jempolmu.</b></span><span><b>Tanyakan dulu</b></span><span><b>pada Pancasila.</b></span></h1>
-<p class="lead">Hoaks, deepfake, dan banjir konten AI slop menyebar lewat satu gerakan kecil: menekan tombol bagikan. Modul ini menunjukkan bagaimana lima sila bekerja sebagai pertimbangan sehari-hari di lini masa.</p>
-<a class="btn" href="#sila">Mulai dari lima sila</a><a class="btn o" href="#slop">Lawan AI slop</a>
+<p class="lead">Hoaks, deepfake, dan ujaran kebencian menyebar lewat satu gerakan kecil: menekan tombol bagikan. Modul ini menunjukkan bagaimana lima sila bekerja sebagai pertimbangan sehari-hari di lini masa.</p>
+<a class="btn" href="#sila">Mulai dari lima sila</a><a class="btn o" href="#sim">Coba simulasi</a>
 </div>
 <div class="post" id="hp">
 <div class="who"><i>!</i><b>@info_heboh24</b><span>baru saja</span></div>
@@ -181,25 +171,20 @@ section{padding:68px 0}nav ul{display:none}
 <div class="bands" id="bands"></div>
 </section>
 
-<section id="slop"><div class="wrap">
-<p class="def">AI slop adalah konten buatan AI generatif yang diproduksi massal, asal jadi, sering menipu, dan <mark>mengambil ruang dari karya manusia</mark>.</p>
-<div class="pr">
-<div><small>Sila ke-2, Kemanusiaan</small><h3>Akal budi tetap di tangan manusia</h3><p>AI tidak punya empati dan tidak bisa bertanggung jawab secara moral. Memakainya sebagai alat bantu berpikir boleh. Menyerahkan tugas atau keputusan moral mentah-mentah tidak.</p><strong>AI sebagai asisten, kamu yang memegang kendali.</strong></div>
-<div><small>Sila ke-3, Persatuan</small><h3>Tolak deepfake dan manipulasi viral</h3><p>Gambar bencana palsu atau tokoh publik yang direkayasa dibuat untuk mengejar interaksi. Hasilnya kepanikan dan perpecahan.</p><strong>Jangan sebarkan visual sintetis yang menyesatkan.</strong></div>
-<div><small>Sila ke-5, Keadilan Sosial</small><h3>Hargai karya asli</h3><p>Gambar dan tulisan instan yang meniru gaya seniman tanpa izin merusak ekosistem kreatif. Karya manusia punya proses belajar yang layak dihargai.</p><strong>Dukung kreator lokal dan jaga orisinalitas.</strong></div>
-</div>
+<section id="janji"><div class="wrap">
+<div class="sh"><h2>Dari paham jadi kebiasaan</h2><p>Pancasila baru berarti kalau dijalankan. Pilih tiga kebiasaan di bawah, satu dari tiap sila yang paling sering diuji di media sosial.</p></div>
 <div class="pledge">
 <div>
 <h3>Janji netizen</h3>
-<p>Pilih kebiasaan yang sanggup kamu jalankan. Setelah ketiganya terpilih, janjimu bisa diberi nama.</p>
+<p>Setelah ketiganya terpilih, janjimu bisa diberi nama.</p>
 <div class="bar"><i id="bar"></i></div>
 </div>
 <div>
-<button class="ck" aria-pressed="false"><b></b><span><strong>Tidak menyalin mentah.</strong> Jawaban AI untuk tugas atau komentar publik kuperiksa dan kutulis ulang dengan pikiranku.</span></button>
-<button class="ck" aria-pressed="false"><b></b><span><strong>Memberi label.</strong> Visual atau audio sintetis yang kuunggah kutandai agar tidak dikira fakta.</span></button>
-<button class="ck" aria-pressed="false"><b></b><span><strong>Menghargai kreator.</strong> Aku membagikan sumber asli dan tidak ikut menyebar clickbait massal.</span></button>
+<button class="ck" aria-pressed="false"><b></b><span><strong>Saring sebelum sharing (Sila ke-3).</strong> Kuperiksa sumbernya sebelum membagikan berita ke grup.</span></button>
+<button class="ck" aria-pressed="false"><b></b><span><strong>Berempati (Sila ke-2).</strong> Komentarku sopan dan aku tidak menyebar data pribadi orang lain.</span></button>
+<button class="ck" aria-pressed="false"><b></b><span><strong>Memberi kredit (Sila ke-5).</strong> Kusebut pembuat aslinya saat membagikan karya.</span></button>
 </div>
-<div id="stamp"><p class="d">Janji <span id="nm">netizen</span></p><p>Aku menjaga ruang digital Indonesia tetap jujur dan manusiawi.</p><input id="nameIn" placeholder="Tulis namamu" aria-label="Nama untuk janji"></div>
+<div id="stamp"><p class="d">Janji <span id="nm">netizen</span></p><p>Aku menjaga ruang digital Indonesia tetap jujur dan beradab.</p><input id="nameIn" placeholder="Tulis namamu" aria-label="Nama untuk janji"></div>
 </div>
 </div></section>
 
@@ -223,7 +208,7 @@ section{padding:68px 0}nav ul{display:none}
 <dl>
 <div class="row"><dt>Saring sebelum sharing</dt><dd>Memeriksa informasi sebelum menekan tombol bagikan, supaya disinformasi dan adu domba tidak ikut menyebar.</dd><dd class="s">Sila ke-3</dd></div>
 <div class="row"><dt>Digital empathy</dt><dd>Mengingat bahwa setiap akun dimiliki manusia sungguhan yang punya perasaan. Dasar untuk menolak cyberbullying dan body shaming.</dd><dd class="s">Sila ke-2</dd></div>
-<div class="row"><dt>No AI slop</dt><dd>Menolak konten AI instan yang rendah mutu dan manipulatif, menjaga kejujuran intelektual, dan menghormati hak kreator asli.</dd><dd class="s">Sila ke-2 dan ke-5</dd></div>
+<div class="row"><dt>Diskusi sehat</dt><dd>Berdebat dengan data dan nalar jernih, mengutamakan musyawarah, dan tidak memakai akun bot atau buzzer untuk menyerang opini lain.</dd><dd class="s">Sila ke-4</dd></div>
 <div class="row"><dt>Jejak digital</dt><dd>Rekam semua komentar, unggahan, dan kredit karya. Mencantumkan sumber dan tidak membajak membangun reputasi yang bertanggung jawab.</dd><dd class="s">Sila ke-5</dd></div>
 </dl>
 </div></section>
@@ -236,7 +221,7 @@ section{padding:68px 0}nav ul{display:none}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // ticker
-$('#tk').innerHTML=('<span>Hoaks</span><span>Deepfake</span><span>AI slop</span><span>Doxing</span><span>Cyberbullying</span><span>Clickbait</span><span>Buzzer</span>').repeat(4);
+$('#tk').innerHTML=('<span>Hoaks</span><span>Deepfake</span><span>Doxing</span><span>Cyberbullying</span><span>Ujaran kebencian</span><span>Buzzer</span>').repeat(4);
 
 // hero gate
 const gate=$('#gate'),boxes=$$('#gate input'),vd=$('#verdict');
@@ -256,10 +241,10 @@ const ic=[
 '<svg viewBox="0 0 80 80" fill="currentColor"><path d="M38 76V20" stroke="currentColor" stroke-width="5"/><ellipse cx="28" cy="26" rx="7" ry="12" transform="rotate(-25 28 26)"/><ellipse cx="48" cy="26" rx="7" ry="12" transform="rotate(25 48 26)"/><ellipse cx="26" cy="46" rx="7" ry="12" transform="rotate(-25 26 46)"/><ellipse cx="50" cy="46" rx="7" ry="12" transform="rotate(25 50 46)"/><circle cx="38" cy="10" r="7"/></svg>'];
 const sila=[
 ['Ketuhanan Yang Maha Esa','Toleransi digital','Media sosial mempertemukan jutaan orang dari latar agama berbeda. Tanpa toleransi, perbedaan keyakinan mudah dipelintir menjadi konflik.','Mengucapkan selamat hari raya dengan tulus, tidak merendahkan simbol agama lain, dan menjaga diskusi keagamaan tetap tenang.','Sebarkan pesan damai dan jangan ikut memanaskan debat SARA di kolom komentar.'],
-['Kemanusiaan yang Adil dan Beradab','Empati dan anti-bullying','Anonimitas dan otomatisasi membuat orang lupa bahwa ruang digital tetap harus menjunjung martabat manusia.','Menolak cyberbullying, tidak menyebar data pribadi (doxing), dan tidak mengganti empati dengan balasan robot.','Terapkan “think before type”: tulis komentar yang tulus, sopan, dan menghormati perasaan orang lain.'],
+['Kemanusiaan yang Adil dan Beradab','Empati dan anti-bullying','Anonimitas membuat orang lupa bahwa ruang digital tetap harus menjunjung martabat manusia.','Menolak cyberbullying, tidak menyebar data pribadi (doxing), dan tidak menghina fisik atau latar belakang orang lain.','Terapkan “think before type”: tulis komentar yang tulus, sopan, dan menghormati perasaan orang lain.'],
 ['Persatuan Indonesia','Anti-hoaks dan kebinekaan','Algoritma sering mendorong konten provokatif dan deepfake karena memicu emosi tinggi yang merusak persatuan.','Memverifikasi berita sebelum meneruskannya ke grup chat, dan bangga mengangkat budaya serta produk lokal.','Cek fakta lewat sumber kredibel, dan jadilah penengah yang menyejukkan saat media sosial terbelah.'],
 ['Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan','Diskusi sehat dan demokratis','Ruang digital adalah forum publik modern. Demokrasi yang sehat butuh warga yang berargumen dengan data dan nalar jernih.','Menghargai beda pendapat di forum, mengutamakan musyawarah, dan tidak memakai akun bot atau buzzer untuk menyerang opini lain.','Sampaikan kritik berbasis fakta dan solusi, dan dengarkan sudut pandang lain dengan pikiran terbuka.'],
-['Keadilan Sosial bagi Seluruh Rakyat Indonesia','Hak cipta dan akses yang adil','Keadilan digital berarti melindungi kreator manusia dari pembajakan dan dari eksploitasi AI slop tanpa izin.','Mencantumkan kredit saat repost, menolak konten bajakan, dan mendukung karya otentik kreator lokal.','Biasakan menulis kredit sumber (cr: @pembuat) dan hargai proses kreatif di balik setiap karya.']];
+['Keadilan Sosial bagi Seluruh Rakyat Indonesia','Hak cipta dan akses yang adil','Keadilan digital berarti melindungi hak cipta kreator dari pembajakan dan memastikan karya mereka dihargai.','Mencantumkan kredit saat repost, menolak konten bajakan, dan mendukung karya otentik kreator lokal.','Biasakan menulis kredit sumber (cr: @pembuat) dan hargai proses kreatif di balik setiap karya.']];
 $('#bands').innerHTML=sila.map((s,i)=>`<article class="band c${i+1}${i==0?' open':''}"><button class="bh" aria-expanded="${i==0}"><span class="num">${i+1}</span><span class="bt"><b>${s[0]}</b><em>${s[1]}</em></span>${ic[i]}</button><div class="bp"><div><div class="bi"><div><h4>Kenapa penting</h4><p>${s[2]}</p></div><div><h4>Contoh di media sosial</h4><p>${s[3]}</p></div><div><h4>Yang bisa kamu lakukan</h4><p>${s[4]}</p></div></div></div></div></article>`).join('');
 $$('.bh').forEach(b=>b.onclick=()=>{
   const band=b.parentElement,was=band.classList.contains('open');
@@ -283,14 +268,14 @@ const sc=[
  bc:[['user_panik','Waduh parah! Langsung forward ke semua grup!!'],['netizen_emosi','Ayo serbu akun adminnya ramai-ramai!']],
  gc:[['mahasiswa_bijak','Terima kasih infonya, sudah kucek di portal resmi kampus.'],['teman_kelas','Sip, berarti besok pagi sudah normal lagi.']],
  bi:'Menyebarkan berita tanpa cek fakta memicu kepanikan massal dan memecah belah ruang digital. Ini bertentangan dengan Sila ke-3.',gi:'Memverifikasi sebelum membagikan menjaga ketenangan bersama. Inilah Sila ke-3 dalam praktik.',m:[[92,88,16],[8,14,88]]},
-{t:'Spam konten AI slop',a:'@auto_slop_bot',bad:'“[Gambar AI, tangan 6 jari] VIRAL!! KOTA EMAS DITEMUKAN DI DASAR DANAU TOBA, KETIK AMIN BIAR REZEKI LANCAR!!”',good:'“Artikel sejarah geologi Danau Toba berdasarkan riset resmi, dengan ilustrasi karya seniman lokal.”',
- bc:[['akun_klikbait','Amin!! Share ke 10 grup biar makin viral!!'],['netizen_bingung','Kok tangannya aneh ya? Tapi banyak yang percaya…']],
- gc:[['literasi_digital','Hati-hati, gambar sebelumnya hasil AI slop tanpa fakta.'],['mahasiswa_ti','Nah, ini konten edukatif yang jelas sumbernya.']],
- bi:'AI slop mengeksploitasi emosi dan membodohi publik demi klik. Ini bertentangan dengan Sila ke-2 dan ke-3.',gi:'Menolak AI slop dan memilih informasi terverifikasi menjaga mutu ruang publik, sesuai Sila ke-2 dan ke-3.',m:[[85,70,22],[10,12,84]]},
+{t:'Perbedaan keyakinan',a:'@panas_sara',bad:'“Lihat ritual aneh mereka! Ngapain sih beribadah begitu?! [video acara ibadah warga, direkam tanpa izin]”',good:'“Warga lintas agama kerja bakti bersama merawat rumah ibadah menjelang hari raya.”',
+ bc:[['netizen_nyinyir','Setuju, kelompok itu memang bikin resah!'],['akun_provokator','Viralkan biar semua tahu!']],
+ gc:[['warga_rukun','Senang lihat tetangga saling bantu, selamat hari raya ya!'],['mahasiswa_toleran','Ini baru toleransi yang nyata.']],
+ bi:'Merendahkan ibadah orang lain memicu konflik dan memecah belah masyarakat. Ini bertentangan dengan Sila ke-1 dan ke-3.',gi:'Menghormati ibadah dan merayakan kebersamaan lintas keyakinan adalah Sila ke-1 dalam praktik.',m:[[80,86,20],[6,10,90]]},
 {t:'Karya kreator lokal',a:'@ilustrasi_nusantara',bad:'“Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual.”',good:'“Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual.”',
- bc:[['repost_tanpa_izin','Lumayan nih buat dimasukin ke generator AI tanpa izin.'],['crop_watermark','Watermark-nya kupotong aja biar kelihatan karya sendiri.']],
+ bc:[['repost_tanpa_izin','Lumayan nih, kuposting ulang tanpa kredit aja.'],['crop_watermark','Watermark-nya kupotong aja biar kelihatan karya sendiri.']],
  gc:[['galeri_seni','Izin repost di story dengan tag @ilustrasi_nusantara ya!'],['kolektor_lokal','Detail batiknya rapi banget, karya manusia memang beda rasanya.']],
- bi:'Mengambil karya tanpa kredit atau melatih AI dari karya seniman tanpa izin merugikan hak kreator. Ini bertentangan dengan Sila ke-5.',gi:'Mencantumkan sumber dan menghormati hak cipta adalah keadilan sosial di ekosistem kreatif digital (Sila ke-5).',m:[[60,40,25],[5,8,90]]}];
+ bi:'Mengambil karya tanpa kredit atau izin merugikan hak kreator. Ini bertentangan dengan Sila ke-5.',gi:'Mencantumkan sumber dan menghormati hak cipta adalah keadilan sosial di ekosistem kreatif digital (Sila ke-5).',m:[[60,40,25],[5,8,90]]}];
 const ml=['Informasi keliru menyebar','Tensi emosi','Kepercayaan publik'];
 let cur=0,safe=false;
 $('#tabs').innerHTML=sc.map((s,i)=>`<button aria-pressed="${i==0}">${s.t}</button>`).join('');
