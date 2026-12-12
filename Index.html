@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancasila di Era Digital — Jadi Netizen Cerdas & Beradab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: #0F172A;
+            background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Animasi Maskot Garuda Chibi (Gari) */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes flapLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-14deg); }
+        }
+        @keyframes flapRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(14deg); }
+        }
+        @keyframes blinkEye {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.08); }
+        }
+        @keyframes gariJump {
+            0% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-22px) scale(1.04, 0.96); }
+            60% { transform: translateY(0) scale(0.96, 1.04); }
+            80% { transform: translateY(-7px) scale(1.01, 0.99); }
+            100% { transform: translateY(0) scale(1); }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.6; }
+            70% { transform: scale(1.15); opacity: 0; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+
+        .gari-float { animation: floatSlow 3.8s ease-in-out infinite; }
+        .gari-jump { animation: gariJump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .wing-l { transform-origin: 68px 115px; animation: flapLeft 2.8s ease-in-out infinite; }
+        .wing-r { transform-origin: 152px 115px; animation: flapRight 2.8s ease-in-out infinite; }
+        .eye-blink { transform-origin: center 84px; animation: blinkEye 4.2s infinite; }
+
+        /* Kartu Bento Modern */
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .bento-card:hover {
+            box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.08);
+            border-color: #CBD5E1;
+        }
+
+        /* 3D Flip Card */
+        .flip-card {
+            perspective: 1200px;
+            height: 250px;
+            cursor: pointer;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Ilustrasi SVG Sila */
+        @keyframes orbitSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .svg-orbit { transform-origin: 100px 100px; animation: orbitSpin 18s linear infinite; }
+        .svg-pulse { transform-origin: 100px 100px; animation: pulseGlow 2.8s ease-in-out infinite; }
+
+        /* Hilangkan scrollbar horizontal di pill tabs */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- Navbar Glassmorphism -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white font-display font-extrabold text-sm shadow-sm group-hover:scale-105 transition">
+                    P5
+                </div>
+                <span class="font-display font-bold text-slate-900 tracking-tight text-base sm:text-lg">
+                    Pancasila<span class="text-rose-500">.digital</span>
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#materi-sila" class="hover:text-slate-900 transition">5 Sila Digital</a>
+                <a href="#simulasi" class="hover:text-slate-900 transition">Simulasi Netizen</a>
+                <a href="#kamus-etika" class="hover:text-slate-900 transition">Kamus Etika</a>
+            </div>
+
+            <a href="#materi-sila" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+                Mulai Eksplorasi
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+        <!-- Ambient Gradient Blob -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[560px] h-[340px] bg-gradient-to-tr from-rose-200/40 via-amber-200/40 to-sky-200/40 blur-3xl -z-10 rounded-full pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-700 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                        Modul Interaktif Pendidikan Pancasila
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-5">
+                        Pancasila di Era Digital:
+                        <span class="block bg-gradient-to-r from-rose-600 via-amber-500 to-rose-500 bg-clip-text text-transparent mt-1">
+                            Jadi Netizen Cerdas & Beradab.
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                        Bukan sekadar hafalan teks upacara. Pelajari bagaimana kelima sila Pancasila menjadi kompas moral kita menghadapi hoaks, algoritma media sosial, dan jejak digital sehari-hari.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#materi-sila" class="px-6 py-3.5 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition shadow-md shadow-slate-900/10 flex items-center gap-2">
+                            <span>Pelajari 5 Sila</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#simulasi" class="px-6 py-3.5 rounded-full bg-white text-slate-800 border border-slate-200 font-semibold text-sm hover:border-slate-300 hover:bg-slate-50 transition">
+                            Coba Simulasi HP
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Mascot Card -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative bento-card rounded-[2rem] p-6 sm:p-8 w-full max-w-sm flex flex-col items-center text-center bg-gradient-to-b from-white to-slate-50/70">
+                        <!-- Speech Bubble -->
+                        <div id="gari-bubble" class="mb-3 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-md relative transition-all duration-300">
+                            Halo! Aku <span class="text-amber-300 font-bold">Gari</span>. Klik aku buat sapaan ramah!
+                            <div class="w-2.5 h-2.5 bg-slate-900 rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2"></div>
+                        </div>
+
+                        <!-- Interactive Mascot SVG -->
+                        <div id="gari-wrapper" onclick="pokeGari()" class="cursor-pointer select-none my-1 gari-float" title="Klik Gari!">
+                            <svg width="210" height="200" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Soft Shadow -->
+                                <ellipse cx="110" cy="196" rx="46" ry="7" fill="#E2E8F0"/>
+                                <!-- Left Wing -->
+                                <g class="wing-l">
+                                    <path d="M72 108C45 96 28 112 34 132C40 150 64 148 76 135Z" fill="#F59E0B" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+                                    <path d="M46 122C54 120 62 123 68 127" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round"/>
+                                </g>
+                                <!-- Right Wing -->
+                                <g class="wing-r">
+                                    <path d="M148 108C175 96 192 112 186 132C180 150 156 148 144 135Z" fill="#F59E0B" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+                                    <path d="M174 122C166 120 158 123 152 127" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round"/>
+                                </g>
+                                <!-- Feet -->
+                                <path d="M88 174V186M82 186H95" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+                                <path d="M132 174V186M125 186H138" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+                                <!-- Chibi Body -->
+                                <rect x="64" y="42" width="92" height="134" rx="46" fill="#FBBF24" stroke="#0F172A" stroke-width="3.5"/>
+                                <!-- Cream Belly -->
+                                <rect x="78" y="106" width="64" height="60" rx="32" fill="#FFFBEB"/>
+                                <!-- Mini Shield on Chest -->
+                                <path d="M110 116L123 121V133C123 141 110 147 110 147C110 147 97 141 97 133V121L110 116Z" fill="#E11D48" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M110 124L112 129H117L113 132L114.5 137L110 134L105.5 137L107 132L103 129H108L110 124Z" fill="#FDE047"/>
+                                <!-- Head Crest Feathers -->
+                                <path d="M100 42C97 27 106 20 110 34C114 19 124 26 119 42" fill="#F59E0B" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Eyes -->
+                                <g class="eye-blink">
+                                    <circle cx="91" cy="82" r="7.5" fill="#0F172A"/>
+                                    <circle cx="93.5" cy="79.5" r="2.5" fill="#FFFFFF"/>
+                                    <circle cx="129" cy="82" r="7.5" fill="#0F172A"/>
+                                    <circle cx="131.5" cy="79.5" r="2.5" fill="#FFFFFF"/>
+                                </g>
+                                <!-- Blush -->
+                                <ellipse cx="80" cy="93" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.8"/>
+                                <ellipse cx="140" cy="93" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.8"/>
+                                <!-- Cute Beak -->
+                                <path d="M102 90C102 86 118 86 118 90C118 96 113 100 110 100C107 100 102 96 102 90Z" fill="#F97316" stroke="#0F172A" stroke-width="3"/>
+                            </svg>
+                        </div>
+
+                        <span class="text-xs font-medium text-slate-400 mt-1">Ketuk karakter Gari untuk interaksi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Eksplorasi 5 Sila di Dunia Digital -->
+    <section id="materi-sila" class="py-16 sm:py-24 border-t border-slate-200/80 bg-white/60">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-600">Bedah Materi Utama</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2 mb-3">
+                    5 Sila dalam Keseharian Digital
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Pilih tiap sila di bawah ini untuk melihat ilustrasi visual, alasan relevansinya, dan aksi nyata yang bisa langsung kamu praktikkan.
+                </p>
+            </div>
+
+            <!-- Segmented Pill Selector -->
+            <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8">
+                <button onclick="selectSila(0)" id="tab-0" class="sila-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm">
+                    1. Ketuhanan
+                </button>
+                <button onclick="selectSila(1)" id="tab-1" class="sila-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-slate-300">
+                    2. Kemanusiaan
+                </button>
+                <button onclick="selectSila(2)" id="tab-2" class="sila-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-slate-300">
+                    3. Persatuan
+                </button>
+                <button onclick="selectSila(3)" id="tab-3" class="sila-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-slate-300">
+                    4. Kerakyatan
+                </button>
+                <button onclick="selectSila(4)" id="tab-4" class="sila-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-slate-300">
+                    5. Keadilan Sosial
+                </button>
+            </div>
+
+            <!-- Bento Content Display -->
+            <div id="sila-display" class="bento-card rounded-[2rem] p-6 sm:p-10 transition-opacity duration-300">
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <!-- Animated Illustration Box -->
+                    <div id="sila-art-bg" class="lg:col-span-5 rounded-3xl p-8 flex flex-col items-center justify-center bg-amber-50/70 border border-amber-200/60 min-h-[260px]">
+                        <div id="sila-svg-container" class="w-48 h-48 flex items-center justify-center"></div>
+                        <span id="sila-tag" class="mt-3 px-3 py-1 rounded-full bg-white text-xs font-bold text-slate-700 shadow-2xs border border-slate-200/80">
+                            Sila ke-1 • Toleransi Digital
+                        </span>
+                    </div>
+
+                    <!-- Detailed Explanation -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <h3 id="sila-title" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                                Ketuhanan Yang Maha Esa
+                            </h3>
+                            <p id="sila-subtitle" class="text-slate-500 text-sm sm:text-base mt-1">
+                                Menghormati keyakinan dan ruang ibadah di lini masa.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Kenapa Penting?</div>
+                                <p id="sila-why" class="text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Contoh Kasus Medsos</div>
+                                <p id="sila-case" class="text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <div id="sila-action-box" class="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm mt-0.5">
+                                ✓
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-0.5">Aksi Nyata Netizen</div>
+                                <p id="sila-action" class="text-sm text-emerald-950 font-medium leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Simulasi Interaktif "Filter Netizen Pancasila" -->
+    <section id="simulasi" class="py-16 sm:py-24 border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Simulasi Sebab-Akibat</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2 mb-3">
+                    Filter Netizen Pancasila
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Lihat perbedaan nyata suasana ruang digital saat kita merespons dengan emosi vs. menerapkan nilai Pancasila.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Control Panel -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="bento-card rounded-3xl p-6">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                            1. Pilih Skenario Lini Masa
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button onclick="setScenario(0)" id="scen-0" class="scen-btn px-4 py-3 rounded-2xl text-left text-xs font-bold border-2 border-slate-900 bg-slate-900 text-white transition">
+                                🔥 Berita Viral Tanpa Sumber
+                            </button>
+                            <button onclick="setScenario(1)" id="scen-1" class="scen-btn px-4 py-3 rounded-2xl text-left text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition">
+                                💬 Kolom Komentar Fisik
+                            </button>
+                            <button onclick="setScenario(2)" id="scen-2" class="scen-btn px-4 py-3 rounded-2xl text-left text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition">
+                                🎨 Karya Kreator Lokal
+                            </button>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-slate-100">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                                2. Aktifkan Filter Sikap
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="setFilterMode(false)" id="mode-toxic" class="py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm border-2 border-rose-500 bg-rose-50 text-rose-700 transition flex items-center justify-center gap-2">
+                                    <span>⚡ Mode Impulsif</span>
+                                </button>
+                                <button onclick="setFilterMode(true)" id="mode-pancasila" class="py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition flex items-center justify-center gap-2">
+                                    <span>🛡️ Mode Pancasila</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Insight Box -->
+                    <div id="sim-insight" class="p-5 rounded-3xl bg-rose-50/90 border border-rose-200 text-rose-950 transition-colors duration-300">
+                        <div class="text-xs font-bold uppercase tracking-wider mb-1 opacity-75">Dampak Ruang Digital</div>
+                        <p id="sim-insight-text" class="text-sm font-medium leading-relaxed">
+                            Menyebarkan berita tanpa cek fakta memicu kepanikan massal dan memecah belah grup percakapan (Bertentangan dengan Sila ke-3).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Smartphone Mockup -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="w-full max-w-[360px] rounded-[2.75rem] bg-slate-900 p-3 shadow-2xl border-4 border-slate-800">
+                        <!-- Screen -->
+                        <div id="phone-screen" class="rounded-[2.1rem] bg-rose-50/70 p-5 min-h-[410px] flex flex-col justify-between transition-colors duration-500 relative overflow-hidden">
+                            <!-- Dynamic Island -->
+                            <div class="w-24 h-5 bg-slate-900 rounded-full mx-auto mb-4"></div>
+
+                            <!-- Post Card inside Phone -->
+                            <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                                <div class="flex items-center gap-2.5 mb-2.5">
+                                    <div id="post-avatar" class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs">
+                                        !
+                                    </div>
+                                    <div>
+                                        <div id="post-author" class="text-xs font-bold text-slate-900">@info_heboh24</div>
+                                        <div class="text-[10px] text-slate-400">Baru saja • Publik</div>
+                                    </div>
+                                </div>
+                                <p id="post-body" class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
+                                    "KATANYA BESOK SERVER KAMPUS DIHAPUS DAN SEMUA NILAI HILANG!! SEBARKAN SEKARANG!!"
+                                </p>
+                            </div>
+
+                            <!-- Comments Stream -->
+                            <div class="my-4 space-y-2.5" id="phone-comments">
+                                <!-- Filled via JS -->
+                            </div>
+
+                            <!-- Status Footer inside Phone -->
+                            <div id="phone-status" class="px-3.5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold flex items-center justify-between transition-colors duration-300">
+                                <span id="phone-status-label">Status: Lini Masa Panas & Hoaks</span>
+                                <span id="phone-status-emoji">😵‍💫</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Kamus Gaul Etika Digital (4 Flip Cards) -->
+    <section id="kamus-etika" class="py-16 sm:py-24 border-t border-slate-200/80 bg-white/60">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Istilah Wajib Tahu</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2 mb-3">
+                    Kamus Gaul Etika Digital
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Klik kartu untuk membalik dan melihat kaitan istilah digital populer dengan nilai Pancasila.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-inner">
+                        <div class="flip-front bento-card p-6 flex flex-col justify-between">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-display font-extrabold text-lg">
+                                01
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900">Saring Sebelum Sharing</h3>
+                                <p class="text-xs text-slate-500 mt-1">Kebiasaan verifikasi informasi sebelum menekan tombol bagikan.</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-amber-600">Ketuk untuk balik →</span>
+                        </div>
+                        <div class="flip-back bg-slate-900 text-white p-6 flex flex-col justify-between shadow-lg">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Wujud Sila ke-3</span>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                Mencegah penyebaran disinformasi dan adu domba yang dapat merusak persatuan di ruang digital.
+                            </p>
+                            <span class="text-[11px] text-slate-400">Ketuk lagi untuk kembali</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-inner">
+                        <div class="flip-front bento-card p-6 flex flex-col justify-between">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-display font-extrabold text-lg">
+                                02
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900">Digital Empathy</h3>
+                                <p class="text-xs text-slate-500 mt-1">Kemampuan merasakan dampak emosi di balik layar orang lain.</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-rose-600">Ketuk untuk balik →</span>
+                        </div>
+                        <div class="flip-back bg-slate-900 text-white p-6 flex flex-col justify-between shadow-lg">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Wujud Sila ke-2</span>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                Mengingat bahwa setiap akun dimiliki manusia nyata yang punya perasaan—menolak cyberbullying & body shaming.
+                            </p>
+                            <span class="text-[11px] text-slate-400">Ketuk lagi untuk kembali</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-inner">
+                        <div class="flip-front bento-card p-6 flex flex-col justify-between">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center font-display font-extrabold text-lg">
+                                03
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900">Echo Chamber</h3>
+                                <p class="text-xs text-slate-500 mt-1">Jebakan algoritma yang hanya menampilkan pendapat yang sama.</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-sky-600">Ketuk untuk balik →</span>
+                        </div>
+                        <div class="flip-back bg-slate-900 text-white p-6 flex flex-col justify-between shadow-lg">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Wujud Sila ke-4</span>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                Melatih kebijaksanaan untuk mendengar perspektif berbeda secara kepala dingin tanpa memaksakan kehendak.
+                            </p>
+                            <span class="text-[11px] text-slate-400">Ketuk lagi untuk kembali</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-inner">
+                        <div class="flip-front bento-card p-6 flex flex-col justify-between">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-display font-extrabold text-lg">
+                                04
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900">Jejak Digital</h3>
+                                <p class="text-xs text-slate-500 mt-1">Rekam aktivitas komentar, unggahan, dan kredit karya online.</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-emerald-600">Ketuk untuk balik →</span>
+                        </div>
+                        <div class="flip-back bg-slate-900 text-white p-6 flex flex-col justify-between shadow-lg">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Wujud Sila ke-5</span>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                Menghargai hak cipta kreator lain, tidak membajak karya, dan membangun reputasi digital yang bertanggung jawab.
+                            </p>
+                            <span class="text-[11px] text-slate-400">Ketuk lagi untuk kembali</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-slate-200 bg-white py-10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+            <div class="flex items-center gap-2 font-display font-bold text-slate-900">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                Pancasila di Era Digital
+            </div>
+            <p class="text-center sm:text-right">
+                Dibuat interaktif untuk pembelajaran Pendidikan Pancasila yang relevan & menyenangkan.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Interaksi Maskot Gari
+        const gariQuotes = [
+            "Jempolmu adalah harimaumu di kolom komentar!",
+            "Saring dulu sebelum sharing ke grup keluarga ya!",
+            "Beda pendapat itu biasa, saling menghargai itu luar biasa.",
+            "Jangan lupa cantumkan sumber saat repost karya teman!",
+            "Netizen cerdas: kritis boleh, nyinyir jangan!"
+        ];
+        let quoteIdx = 0;
+
+        function pokeGari() {
+            const wrapper = document.getElementById('gari-wrapper');
+            const bubble = document.getElementById('gari-bubble');
+            wrapper.classList.remove('gari-jump');
+            void wrapper.offsetWidth;
+            wrapper.classList.add('gari-jump');
+
+            quoteIdx = (quoteIdx + 1) % gariQuotes.length;
+            bubble.innerHTML = `${gariQuotes[quoteIdx]}<div class="w-2.5 h-2.5 bg-slate-900 rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2"></div>`;
+        }
+
+        // 2. Data Materi 5 Sila Digital
+        const silaData = [
+            {
+                tag: "Sila ke-1 • Toleransi Digital",
+                title: "Ketuhanan Yang Maha Esa",
+                subtitle: "Menghormati keyakinan dan ruang ibadah di lini masa.",
+                artBg: "bg-amber-50/70 border-amber-200/60",
+                why: "Media sosial mempertemukan jutaan pengguna dari latar belakang agama berbeda. Tanpa toleransi, perbedaan keyakinan mudah dipelintir menjadi konflik.",
+                case: "Mengucapkan selamat hari raya secara tulus, tidak membuat konten yang merendahkan simbol agama lain, dan menjaga ketenangan diskusi keagamaan.",
+                action: "Gunakan ruang digital untuk menyebarkan pesan damai dan hindari ikut memanaskan perdebatan SARA di kolom komentar.",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="70" fill="#FEF3C7" class="svg-pulse"/>
+                        <g class="svg-orbit">
+                            <circle cx="100" cy="24" r="6" fill="#F59E0B"/>
+                            <circle cx="176" cy="100" r="6" fill="#F59E0B"/>
+                            <circle cx="100" cy="176" r="6" fill="#F59E0B"/>
+                            <circle cx="24" cy="100" r="6" fill="#F59E0B"/>
+                        </g>
+                        <polygon points="100,48 114,82 150,85 122,108 131,144 100,124 69,144 78,108 50,85 86,82" fill="#F59E0B" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+                      </svg>`
+            },
+            {
+                tag: "Sila ke-2 • Empati & Anti-Bullying",
+                title: "Kemanusiaan yang Adil dan Beradab",
+                subtitle: "Memanusiakan manusia di balik setiap akun media sosial.",
+                artBg: "bg-rose-50/70 border-rose-200/60",
+                why: "Anonimitas internet sering membuat orang lupa bahwa di balik foto profil ada manusia nyata yang bisa terluka oleh ujaran kebencian.",
+                case: "Menolak ikut-ikutan cyberbullying, tidak menyebarkan data pribadi orang lain (doxing), dan memberikan dukungan moral pada korban perundungan.",
+                action: "Terapkan prinsip 'Think Before Type': pastikan komentar kita sopan, membangun, dan tidak merendahkan martabat orang lain.",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="70" fill="#FFE4E6" class="svg-pulse"/>
+                        <path d="M100 148C100 148 52 116 52 82C52 65 65 54 80 54C90 54 97 60 100 67C103 60 110 54 120 54C135 54 148 65 148 82C148 116 100 148 100 148Z" fill="#F43F5E" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M74 76C74 70 80 66 86 66" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                tag: "Sila ke-3 • Anti-Hoaks & Persatuan",
+                title: "Persatuan Indonesia",
+                subtitle: "Merawat kebinekaan dan memutus rantai disinformasi.",
+                artBg: "bg-sky-50/70 border-sky-200/60",
+                why: "Algoritma media sosial kerap mendorong konten provokatif karena memicu banyak interaksi, yang berisiko memecah belah persatuan bangsa.",
+                case: "Memverifikasi kebenaran berita sebelum meneruskannya ke grup WhatsApp, serta bangga mempromosikan budaya dan produk lokal Indonesia.",
+                action: "Cek fakta lewat sumber kredibel dan jadilah penengah yang menyejukkan saat terjadi polarisasi di media sosial.",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="70" fill="#E0F2FE" class="svg-pulse"/>
+                        <circle cx="84" cy="100" r="34" fill="#38BDF8" fill-opacity="0.85" stroke="#0F172A" stroke-width="3.5"/>
+                        <circle cx="116" cy="100" r="34" fill="#FB7185" fill-opacity="0.85" stroke="#0F172A" stroke-width="3.5"/>
+                        <path d="M92 100L98 106L110 93" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>`
+            },
+            {
+                tag: "Sila ke-4 • Diskusi Sehat & Demokratis",
+                title: "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan...",
+                subtitle: "Berdiskusi kritis tanpa memaksakan kehendak pribadi.",
+                artBg: "bg-indigo-50/70 border-indigo-200/60",
+                why: "Ruang digital adalah forum publik modern. Demokrasi yang sehat membutuhkan warga yang mampu berargumen dengan data, bukan emosi.",
+                case: "Menghargai perbedaan pilihan atau opini di forum kampus/publik, mengutamakan musyawarah mufakat, dan tidak melakukan serangan personal.",
+                action: "Sampaikan kritik berbasis fakta dan solusi, serta dengarkan sudut pandang orang lain dengan pikiran terbuka.",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="70" fill="#E0E7FF" class="svg-pulse"/>
+                        <rect x="46" y="64" width="66" height="44" rx="14" fill="#818CF8" stroke="#0F172A" stroke-width="3.5"/>
+                        <rect x="88" y="96" width="66" height="44" rx="14" fill="#FBBF24" stroke="#0F172A" stroke-width="3.5"/>
+                        <circle cx="109" cy="118" r="3" fill="#0F172A"/>
+                        <circle cx="121" cy="118" r="3" fill="#0F172A"/>
+                        <circle cx="133" cy="118" r="3" fill="#0F172A"/>
+                      </svg>`
+            },
+            {
+                tag: "Sila ke-5 • Adil & Hargai Hak Cipta",
+                title: "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+                subtitle: "Menghargai karya kreator dan inklusivitas akses digital.",
+                artBg: "bg-emerald-50/70 border-emerald-200/60",
+                why: "Keadilan di era digital berarti setiap kreator berhak mendapat pengakuan atas karyanya, dan semua warga berhak atas ruang digital yang aman.",
+                case: "Selalu mencantumkan kredit pembuat ilustrasi/tulisan saat repost, tidak menggunakan software/konten bajakan, dan mendukung UMKM lokal.",
+                action: "Biasakan menulis kredit sumber (cr: @pembuat) dan bantu edukasi literasi digital bagi keluarga atau teman sekitar.",
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="70" fill="#D1FAE5" class="svg-pulse"/>
+                        <line x1="100" y1="54" x2="100" y2="146" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="60" y1="74" x2="140" y2="74" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="60" cy="96" r="16" fill="#34D399" stroke="#0F172A" stroke-width="3.5"/>
+                        <circle cx="140" cy="96" r="16" fill="#34D399" stroke="#0F172A" stroke-width="3.5"/>
+                        <rect x="76" y="142" width="48" height="10" rx="5" fill="#0F172A"/>
+                      </svg>`
+            }
+        ];
+
+        function selectSila(index) {
+            const data = silaData[index];
+            const display = document.getElementById('sila-display');
+
+            // Update Tabs
+            document.querySelectorAll('.sila-tab').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = "sila-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm";
+                } else {
+                    btn.className = "sila-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-slate-300";
+                }
+            });
+
+            // Smooth transition
+            display.style.opacity = '0.4';
+            setTimeout(() => {
+                const artBg = document.getElementById('sila-art-bg');
+                artBg.className = `lg:col-span-5 rounded-3xl p-8 flex flex-col items-center justify-center border min-h-[260px] transition-colors ${data.artBg}`;
+                document.getElementById('sila-svg-container').innerHTML = data.svg;
+                document.getElementById('sila-tag').textContent = data.tag;
+                document.getElementById('sila-title').textContent = data.title;
+                document.getElementById('sila-subtitle').textContent = data.subtitle;
+                document.getElementById('sila-why').textContent = data.why;
+                document.getElementById('sila-case').textContent = data.case;
+                document.getElementById('sila-action').textContent = data.action;
+                display.style.opacity = '1';
+            }, 150);
+        }
+
+        // 3. Simulasi Filter Netizen Pancasila
+        const scenarios = [
+            {
+                author: "@info_heboh24",
+                toxicPost: `"KATANYA BESOK SERVER KAMPUS DIHAPUS DAN SEMUA NILAI HILANG!! SEBARKAN SEKARANG!!"`,
+                safePost: `"Info resmi: Besok ada pemeliharaan server kampus pukul 01.00–03.00 WIB. Data nilai tetap aman."`,
+                toxicComments: [
+                    { user: "user_panik", text: "Waduh parah banget! Langsung forward ke semua grup!!" },
+                    { user: "netizen_emosi", text: "Ayo serbu akun adminnya rame-rame!" }
+                ],
+                safeComments: [
+                    { user: "mahasiswa_bijak", text: "Terima kasih infonya, sudah dicek di portal resmi kampus." },
+                    { user: "teman_kelas", text: "Sip, aman berarti besok pagi sudah normal lagi." }
+                ],
+                toxicInsight: "Menyebarkan berita tanpa cek fakta memicu kepanikan massal dan memecah belah ruang digital (Bertentangan dengan Sila ke-3).",
+                safeInsight: "Verifikasi informasi sebelum membagikan menjaga ketenangan bersama dan wujud nyata Sila ke-3: Persatuan Indonesia."
+            },
+            {
+                author: "@rani_berkarya",
+                toxicPost: `"Hari ini pertama kali memberanikan diri upload video presentasi tugas kuliahku..."`,
+                safePost: `"Hari ini pertama kali memberanikan diri upload video presentasi tugas kuliahku..."`,
+                toxicComments: [
+                    { user: "akun_anonim", text: "Suaranya cempreng banget, gak cocok tampil depan kamera." },
+                    { user: "julid_club", text: "Mending hapus aja deh videonya, malu-maluin." }
+                ],
+                safeComments: [
+                    { user: "nadia_ti", text: "Keren banget keberaniannya Rani! Materinya juga jelas." },
+                    { user: "dimas_dev", text: "Semangat terus, next pasti makin percaya diri!" }
+                ],
+                toxicInsight: "Komentar merendahkan melukai mental orang lain di balik layar (Bertentangan dengan Sila ke-2: Kemanusiaan yang Adil dan Beradab).",
+                safeInsight: "Empati digital dan dukungan positif membangun ruang internet yang sehat sesuai Sila ke-2."
+            },
+            {
+                author: "@ilustrasi_nusantara",
+                toxicPost: `"Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual."`,
+                safePost: `"Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual."`,
+                toxicComments: [
+                    { user: "repost_tanpa_izin", text: "Lumayan nih buat dijual ulang jadi stiker tanpa izin." },
+                    { user: "crop_watermark", text: "Watermark-nya gue potong aja biar kelihatan karya sendiri." }
+                ],
+                safeComments: [
+                    { user: "galeri_seni", text: "Izin repost di story dengan tag akun @ilustrasi_nusantara ya!" },
+                    { user: "kolektor_lokal", text: "Detail batiknya rapi banget, sukses terus kreator lokal!" }
+                ],
+                toxicInsight: "Mengambil karya tanpa kredit atau izin merugikan hak kreator (Bertentangan dengan Sila ke-5: Keadilan Sosial).",
+                safeInsight: "Menghargai hak cipta dan mencantumkan sumber adalah bentuk keadilan sosial di ekosistem kreatif digital (Sila ke-5)."
+            }
+        ];
+
+        let currentScenario = 0;
+        let isPancasilaMode = false;
+
+        function setScenario(idx) {
+            currentScenario = idx;
+            document.querySelectorAll('.scen-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = "scen-btn px-4 py-3 rounded-2xl text-left text-xs font-bold border-2 border-slate-900 bg-slate-900 text-white transition";
+                } else {
+                    btn.className = "scen-btn px-4 py-3 rounded-2xl text-left text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition";
+                }
+            });
+            renderSimulation();
+        }
+
+        function setFilterMode(isSafe) {
+            isPancasilaMode = isSafe;
+            const btnToxic = document.getElementById('mode-toxic');
+            const btnSafe = document.getElementById('mode-pancasila');
+
+            if (isSafe) {
+                btnSafe.className = "py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm border-2 border-emerald-600 bg-emerald-50 text-emerald-800 transition flex items-center justify-center gap-2";
+                btnToxic.className = "py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition flex items-center justify-center gap-2";
+            } else {
+                btnToxic.className = "py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm border-2 border-rose-500 bg-rose-50 text-rose-700 transition flex items-center justify-center gap-2";
+                btnSafe.className = "py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition flex items-center justify-center gap-2";
+            }
+            renderSimulation();
+        }
+
+        function renderSimulation() {
+            const s = scenarios[currentScenario];
+            const screen = document.getElementById('phone-screen');
+            const status = document.getElementById('phone-status');
+            const insight = document.getElementById('sim-insight');
+            const avatar = document.getElementById('post-avatar');
+
+            document.getElementById('post-author').textContent = s.author;
+            document.getElementById('post-body').textContent = isPancasilaMode ? s.safePost : s.toxicPost;
+
+            const comments = isPancasilaMode ? s.safeComments : s.toxicComments;
+            document.getElementById('phone-comments').innerHTML = comments.map(c => `
+                <div class="p-3 rounded-xl ${isPancasilaMode ? 'bg-white/90 border border-emerald-200/70' : 'bg-white/90 border border-rose-200/70'} text-xs">
+                    <span class="font-bold ${isPancasilaMode ? 'text-emerald-700' : 'text-rose-700'}">@${c.user}:</span>
+                    <span class="text-slate-700">${c.text}</span>
+                </div>
+            `).join('');
+
+            if (isPancasilaMode) {
+                screen.className = "rounded-[2.1rem] bg-emerald-50/80 p-5 min-h-[410px] flex flex-col justify-between transition-colors duration-500 relative overflow-hidden";
+                avatar.className = "w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs";
+                avatar.textContent = "✓";
+                status.className = "px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold flex items-center justify-between transition-colors duration-300";
+                document.getElementById('phone-status-label').textContent = "Status: Ruang Digital Sehat & Damai";
+                document.getElementById('phone-status-emoji').textContent = "✨";
+                insight.className = "p-5 rounded-3xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 transition-colors duration-300";
+                document.getElementById('sim-insight-text').textContent = s.safeInsight;
+            } else {
+                screen.className = "rounded-[2.1rem] bg-rose-50/80 p-5 min-h-[410px] flex flex-col justify-between transition-colors duration-500 relative overflow-hidden";
+                avatar.className = "w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs";
+                avatar.textContent = "!";
+                status.className = "px-3.5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold flex items-center justify-between transition-colors duration-300";
+                document.getElementById('phone-status-label').textContent = "Status: Lini Masa Panas & Toksik";
+                document.getElementById('phone-status-emoji').textContent = "😵‍💫";
+                insight.className = "p-5 rounded-3xl bg-rose-50/90 border border-rose-200 text-rose-950 transition-colors duration-300";
+                document.getElementById('sim-insight-text').textContent = s.toxicInsight;
+            }
+        }
+
+        // Inisialisasi awal
+        selectSila(0);
+        renderSimulation();
+    </script>
+</body>
+</html>
